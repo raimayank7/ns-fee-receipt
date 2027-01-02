@@ -82,7 +82,7 @@
   }
   function takeFile(file) {
     if (!file) return;
-    return readBook(file).then(function (book) { ST.book = book; ST.fileName = file.name; ST.force = null; ST.sample = false; ST.sent = {}; run(); },
+    return readBook(file).then(function (book) { ST.book = book; ST.fileName = file.name; ST.force = null; ST.sample = false; ST.sent = {}; ST.sentHow = {}; run(); },
       function (e) { NS.toast(String(e && e.message) === 'xls' ? L('err_xls') : L('err_read'), 'bad'); });
   }
 
@@ -326,7 +326,7 @@
       var x = e.target.closest('[data-rb]'); if (!x) return;
       var a = x.getAttribute('data-rb');
       if (a === 'sample') {
-        ST.book = RB.sampleRows(K()); ST.fileName = L('samplefile'); ST.force = null; ST.sample = true; ST.sent = {};
+        ST.book = RB.sampleRows(K()); ST.fileName = L('samplefile'); ST.force = null; ST.sample = true; ST.sent = {}; ST.sentHow = {};
         if (!$('#rb-bname').value) $('#rb-bname').value = L(K() === 'fee' ? 'samplebiz_fee' : 'samplebiz');
         if ($('#rb-month') && K() === 'fee') $('#rb-month').value = '2026-11';
         series().then(function () { run(); $('#rb-s2').scrollIntoView({ block: 'start' }); });
